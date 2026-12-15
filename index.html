@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرافي | Marafi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f5c96a;--gold2:#ffe9a8;--bg:#05060d;--glass:#ffffff0c;--line:#f5c96a33}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:#eceefc;line-height:1.9;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:-1}
+.wrap{max-width:460px;margin:auto;padding:22px 14px 60px}
+
+.hero{text-align:center;padding:50px 10px 30px;position:relative}
+.ring{
+  width:132px;height:132px;margin:0 auto 18px;border-radius:50%;padding:4px;
+  background:conic-gradient(var(--gold),#7b5cf0,#00d4ff,var(--gold));
+  animation:spin 6s linear infinite;
+}
+.ring div{
+  width:100%;height:100%;border-radius:50%;background:#0b0d1c;
+  display:flex;align-items:center;justify-content:center;
+  font-size:60px;font-weight:900;color:var(--gold);
+  animation:spin 6s linear infinite reverse;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hello{color:#9aa3d8;font-size:14px;letter-spacing:2px}
+h1{
+  font-size:56px;font-weight:900;line-height:1.3;
+  background:linear-gradient(110deg,#b8861b,var(--gold),var(--gold2),var(--gold),#b8861b);
+  background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 4s linear infinite;
+  filter:drop-shadow(0 0 18px #f5c96a55);
+}
+@keyframes shine{to{background-position:250% center}}
+.typing{color:#b9c2ff;font-size:17px;min-height:32px}
+.typing:after{content:"|";color:var(--gold);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+.uni{
+  display:inline-block;margin-top:14px;padding:6px 20px;font-size:13px;
+  border:1px solid var(--gold);color:var(--gold);border-radius:99px;
+  background:#f5c96a12;
+}
+
+.card{
+  background:var(--glass);border:1px solid var(--line);border-radius:22px;
+  padding:20px;margin-bottom:16px;backdrop-filter:blur(12px);
+  opacity:0;transform:translateY(40px);transition:all .9s ease;
+}
+.card.show{opacity:1;transform:none}
+.card h2{font-size:18px;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.card p{color:#d3d8f5;font-size:15px}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{text-align:center;padding:14px 4px;border-radius:16px;background:#f5c96a0d;border:1px solid var(--line)}
+.stat b{display:block;font-size:28px;font-weight:900;color:var(--gold)}
+.stat span{font-size:12px;color:#9aa3d8}
+
+.skill{margin:12px 0}
+.skill div{display:flex;justify-content:space-between;font-size:14px}
+.bar{height:9px;background:#ffffff12;border-radius:9px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#b8861b,var(--gold),var(--gold2));transition:width 1.8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px #f5c96a88}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{padding:5px 15px;border-radius:99px;font-size:13px;background:#f5c96a14;border:1px solid var(--line);color:var(--gold2)}
+
+.tl{position:relative;padding-right:22px;margin-top:6px}
+.tl:before{content:"";position:absolute;right:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),transparent)}
+.tl div{position:relative;margin-bottom:14px;font-size:14px;color:#d3d8f5}
+.tl div:before{content:"";position:absolute;right:-22px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.tl b{color:var(--gold)}
+
+.project{
+  text-align:center;padding:22px 14px;border-radius:18px;
+  background:linear-gradient(135deg,#7b5cf022,#00d4ff14);border:1px dashed var(--gold);
+}
+.project big{display:block;font-size:20px;font-weight:900;color:var(--gold2)}
+.project small{color:#9aa3d8}
+
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  flex:1;min-width:120px;text-align:center;padding:13px;border-radius:14px;border:none;
+  font-family:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;
+  color:#1a1405;background:linear-gradient(135deg,#b8861b,var(--gold),var(--gold2));
+}
+.btn.o{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.foot{text-align:center;color:#6c75a5;font-size:12px;margin-top:24px}
+#glow{position:fixed;width:260px;height:260px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(#f5c96a22,transparent 70%);transform:translate(-50%,-50%);z-index:-1}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="glow"></div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="ring"><div>م</div></div>
+    <div class="hello">WELCOME TO MY WORLD</div>
+    <h1>Markoni</h1>
+    <div class="typing" id="typing"></div>
+    <span class="uni">🎓 الجامعة التكنولوجية · الخرطوم</span>
+  </div>
+
+  <div class="card">
+    <div class="stats">
+      <div class="stat"><b data-n="4">0</b><span>سنوات دراسة</span></div>
+      <div class="stat"><b data-n="1">0</b><span>مشروع تخرج</span></div>
+      <div class="stat"><b data-n="100">0</b><span>% طموح</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>✦ من أنا</h2>
+    <p>أنا عثمان سميث، مصرفية ساااي , و بنكجي ، إن شاء الله.</p>
+  </div>
+
+  <div class="card">
+    <h2>✦ مهاراتي</h2>
+    <div class="skill"><div><span>HTML & CSS</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+    <div class="skill"><div><span>PHP</span><span>55%</span></div><div class="bar"><i data-w="55"></i></div></div>
+    <div class="skill"><div><span>قواعد البيانات</span><span>60%</span></div><div class="bar"><i data-w="60"></i></div></div>
+    <div class="skill"><div><span>النظم المصرفية</span><span>70%</span></div><div class="bar"><i data-w="70"></i></div></div>
+  </div>
+
+  <div class="card">
+    <h2>✦ اهتماماتي</h2>
+    <div class="tags">
+      <span>تقنية مالية</span><span>تطوير الويب</span><span>تطبيقات الموبايل</span>
+      <span>الابتكار</span><span>ريادة الأعمال</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>✦ رحلتي</h2>
+    <div class="tl">
+      <div><b>2020</b> · بداية دراسة نظم المعلومات المصرفية</div>
+      <div><b>2025</b> · بداية تعلّم برمجة الويب</div>
+      <div><b>2026</b> · السنة الأخيرة وتجهيز مشروع التخرج</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>✦ مشروع التخرج</h2>
+    <div class="project"><big>قريباً... 🚀</big><small>فكرة مبتكرة في طريقها إليكم</small></div>
+  </div>
+
+  <div class="card">
+    <h2>✦ تواصل معاي</h2>
+    <div class="btns">
+      <a class="btn" href="https://wa.me/249123666725">واتساب</a>
+      <a class="btn o" href="mailto:osmanmarkon94@gmail.com">إيميل</a>
+      <button class="btn o" onclick="share()">مشاركة</button>
+    </div>
+  </div>
+
+  <div class="foot">صُمّمت بالكامل من التلفون ❤️ Termux + Acode</div>
+</div>
+
+<script>
+/* خلفية النجوم */
+var cv=document.getElementById("bg"),cx=cv.getContext("2d"),P=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}
+rs();addEventListener("resize",rs);
+for(var i=0;i<55;i++)P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+.4,s:Math.random()*.4+.1});
+function draw(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  P.forEach(function(p){
+    p.y-=p.s;if(p.y<0){p.y=cv.height;p.x=Math.random()*cv.width}
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);
+    cx.fillStyle="rgba(245,201,106,.65)";cx.fill();
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* توهّج يتبع الإصبع */
+var g=document.getElementById("glow");
+function mv(e){var t=e.touches?e.touches[0]:e;g.style.left=t.clientX+"px";g.style.top=t.clientY+"px"}
+addEventListener("mousemove",mv);addEventListener("touchmove",mv);
+
+/* الكتابة المتحركة */
+var tx=["طالب  مصرفية  سااي","شماسي بنكجي"," مرافي ة"],a=0,b=0,d=false;
+function type(){
+  var s=tx[a];document.getElementById("typing").textContent=s.slice(0,b);
+  if(!d&&b<s.length)b++;
+  else if(!d){d=true;setTimeout(type,1300);return}
+  else if(b>0)b--;
+  else{d=false;a=(a+1)%tx.length}
+  setTimeout(type,d?35:85);
+}
+type();
+
+/* الظهور عند السحب + العدّادات + أشرطة المهارات */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var c=e.target;c.classList.add("show");
+    c.querySelectorAll(".bar i").forEach(function(i){i.style.width=i.dataset.w+"%"});
+    c.querySelectorAll("[data-n]").forEach(function(n){
+      var to=+n.dataset.n,v=0,st=Math.max(1,to/40);
+      var t=setInterval(function(){v+=st;if(v>=to){v=to;clearInterval(t)}n.textContent=Math.round(v)},40);
+    });
+    io.unobserve(c);
+  });
+},{threshold:.2});
+document.querySelectorAll(".card").forEach(function(c){io.observe(c)});
+
+/* مشاركة */
+function share(){
+  if(navigator.share){navigator.share({title:"مرافي",url:location.href})}
+  else{alert("الرابط ما هسي يا جيش ")}
+}
+</script>
+</body>
+</html>
