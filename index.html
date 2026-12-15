@@ -6,294 +6,228 @@
 <title>مرافي 💙</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#6ccbff;--ice:#d6f1ff;--sil:#cfd8e3;--glass:#ffffff14;--line:#bfe3ff33;--dk:#06263d}
+:root{--sky:#6ccbff;--ice:#d6f1ff;--glass:#ffffff14;--line:#bfe3ff33;--dk:#06263d}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Cairo',Tahoma,sans-serif;color:#eaf6ff;min-height:100vh;overflow-x:hidden;
- background:radial-gradient(circle at 15% 0%,#14507d,transparent 50%),radial-gradient(circle at 90% 95%,#2b5f7a99,transparent 45%),#061a2c}
-.fl{position:fixed;top:105%;pointer-events:none;z-index:0;animation:up linear forwards}
-@keyframes up{to{transform:translateY(-120vh) rotate(30deg);opacity:0}}
-#login{position:fixed;inset:0;z-index:5;display:flex;padding:16px;overflow-y:auto;transition:opacity .8s,transform .8s}
-#login.out{opacity:0;transform:scale(1.15);pointer-events:none}
-.box{width:100%;max-width:380px;text-align:center;padding:26px 20px;border-radius:28px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 0 70px #6ccbff44;margin:auto}
-.box.shake{animation:sh .45s}
-@keyframes sh{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
-.heart{font-size:60px;display:inline-block;animation:beat 1.6s infinite}
-@keyframes beat{15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
-h1.t,.hero h1{font-weight:900;background:linear-gradient(90deg,#9fdcff,#f4f8fc,#6ccbff,#dfe6ee,#9fdcff);background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sn 5s linear infinite}
-@keyframes sn{to{background-position:250%}}
-h1.t{font-size:30px;margin:4px 0}
-.box p{color:#b9d6ea;font-size:14px;margin-bottom:14px}
-input,textarea{width:100%;padding:12px 16px;margin-bottom:10px;border-radius:14px;border:1px solid var(--line);background:#ffffff12;color:#fff;font-family:inherit;font-size:15px;outline:none;text-align:center}
+body{font-family:'Cairo',Tahoma,sans-serif;color:#eaf6ff;height:100vh;overflow:hidden;background:#061a2c}
+button,.btn{position:relative;overflow:hidden}
+.rp{position:absolute;border-radius:50%;background:#ffffff55;transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+
+/* ===== الدخول ===== */
+#login{position:fixed;inset:0;z-index:5;overflow-y:auto;padding:14px 16px 40px;background:linear-gradient(#0b3558,#12557f 55%,#3c86ad);transition:opacity .9s,transform .9s,filter .9s}
+#login.leave{opacity:0;transform:scale(1.08);filter:blur(10px);pointer-events:none}
+#login:before,#login:after{content:"";position:fixed;top:12%;left:-40%;width:160px;height:46px;border-radius:50px;background:#ffffff1f;box-shadow:40px -14px 0 8px #ffffff1a;animation:cl 60s linear infinite}
+#login:after{top:30%;animation-duration:85s;animation-delay:-30s;transform:scale(.7)}
+@keyframes cl{to{left:130%}}
+#start{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#061a2ccc;backdrop-filter:blur(8px);transition:opacity .6s}
+#start.gone{opacity:0;pointer-events:none}
+#start p{font-size:18px;color:var(--ice)}#start .btn{width:200px}
+#scene{position:relative;height:178px;max-width:380px;margin:6px auto 0}
+#scene.sk{animation:shk .3s}@keyframes shk{30%{transform:translateY(4px)}}
+#pair{position:absolute;bottom:0;left:50%;width:196px;margin-left:-98px;height:150px;transform:translateX(-120vw);transition:transform 3s cubic-bezier(.25,.6,.4,1)}
+#pair.in{transform:none}
+.gnd{position:absolute;left:-60%;right:-60%;bottom:14px;height:2px;background:linear-gradient(90deg,transparent,#d6f1ffaa,transparent)}
+.sgn{position:absolute;left:68px;bottom:56px;width:60px;height:42px;border-radius:9px;background:linear-gradient(#eaf3fb,#b4c6d8);box-shadow:0 4px 12px #0006;display:flex;align-items:center;justify-content:center;color:#16415f;font-weight:900;font-size:14px;transition:bottom .5s cubic-bezier(.3,1.8,.5,1)}
+.sgn:after{content:"";position:absolute;left:27px;top:100%;width:6px;height:0;background:#8fa3b6;border-radius:0 0 3px 3px;transition:height .5s}
+.sgn.dn{bottom:44px}.sgn.dn:after{height:30px}
+.kid{position:absolute;bottom:0;width:80px;height:130px;overflow:visible;transform:translateX(var(--tx,0px)) scaleX(var(--sx,1));transition:transform .9s cubic-bezier(.3,1.2,.5,1)}
+#kg{left:0}#kb{left:116px}
+.kid .lgA,.kid .lgB,.kid .arA,.kid .arB,.kid .all,.kid .head,.kid .face,.kid .pp{transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.kid .head{transform-origin:40px 40px}
+.kid .pp{transform:translateX(1.4px)}
+.kid .eyes{transform-box:fill-box;transform-origin:center;animation:bk 4s infinite}
+@keyframes bk{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.kid .sw{opacity:0}
+.run .all{animation:bob .28s infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+.run .lgA{animation:sw .28s ease-in-out infinite alternate}.run .lgB{animation:sw .28s ease-in-out infinite alternate-reverse}
+.run .arA{animation:sw .28s ease-in-out infinite alternate-reverse}.run .arB{animation:sw .28s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-40deg)}to{transform:rotate(40deg)}}
+.carry .arA,.carry .arB{animation:none;transform:rotate(-80deg)}
+.carry.bk .arA,.carry.bk .arB{transform:rotate(80deg)}
+.sit .all{transform:translateY(30px)}
+.sit .lgA,.sit .lgB{transform:rotate(-90deg)}
+.sit .arA,.sit .arB{transform:rotate(-30deg)}
+.look .face{transform:translateX(-4px)}.look .head{transform:rotate(-8deg)}.look .pp{transform:translateX(-1.6px)}
+.look .mo{d:path("M34 36Q40 45 46 36")}
+.wipe .arA{animation:wp .45s ease-in-out infinite alternate}
+@keyframes wp{from{transform:rotate(148deg)}to{transform:rotate(178deg)}}
+.wipe .sw{opacity:1}.wipe .sw path{animation:dr 1.2s infinite}.wipe .sw path+path{animation-delay:.6s}
+@keyframes dr{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+.no .head{animation:nope .5s}@keyframes nope{25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}
+.cheer .arA{transform:rotate(165deg)}.cheer .arB{transform:rotate(-165deg)}
+.cheer .all{animation:jp .5s 3}@keyframes jp{50%{transform:translateY(-22px)}}
+.gig .all{animation:gg .3s 4}@keyframes gg{50%{transform:translateY(26px)}}
+
+.box{width:100%;max-width:370px;margin:0 auto;text-align:center;padding:22px 20px;border-radius:26px;background:linear-gradient(160deg,#ffffff2e,#ffffff10);border:1px solid #ffffff44;backdrop-filter:blur(16px);box-shadow:0 14px 50px #0006;opacity:0;transform:translateY(-30px) scale(.4);transform-origin:50% -80px;pointer-events:none;transition:opacity .8s,transform .9s cubic-bezier(.2,1.2,.3,1)}
+#login.open .box{opacity:1;transform:none;pointer-events:auto}
+.box.shake{animation:sh .45s}@keyframes sh{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+h1.t{font-size:28px;font-weight:900;margin-bottom:2px;background:linear-gradient(90deg,#fff,#9fdcff,#e4ebf3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.box p{color:#cfe6f5;font-size:14px;margin-bottom:12px}
+input,textarea{width:100%;padding:12px 16px;margin-bottom:10px;border-radius:14px;border:1px solid var(--line);background:#ffffff14;color:#fff;font-family:inherit;font-size:15px;outline:none;text-align:center;transition:.3s}
 textarea{text-align:right;min-height:110px;resize:vertical}
-input:focus,textarea:focus{border-color:var(--sky)}
-.btn{display:block;width:100%;padding:13px;border:none;border-radius:14px;font-family:inherit;font-weight:700;font-size:16px;color:var(--dk);cursor:pointer;background:linear-gradient(135deg,#7dd3fc,#e4ebf3)}
-.btn.o{background:transparent;color:var(--sky);border:1px solid var(--sky);margin-top:10px}
-.err{color:#ffb4b4;font-size:13px;min-height:20px;margin-top:8px}.err.ok{color:#9dffd6}
-.lnk{margin-top:12px;font-size:14px;color:#b9d6ea}.lnk a{color:var(--sky);cursor:pointer;font-weight:700}
-#app{display:none;position:relative;z-index:1;max-width:520px;margin:auto;padding:12px 14px 100px}
-header{display:flex;justify-content:space-between;align-items:center;padding:6px 2px 4px;gap:8px}
+input:focus,textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px #6ccbff33}
+.btn{display:block;width:100%;padding:13px;border:none;border-radius:14px;font-family:inherit;font-weight:700;font-size:16px;color:var(--dk);cursor:pointer;background:linear-gradient(135deg,#7dd3fc,#e4ebf3);transition:transform .2s}
+.btn:active{transform:scale(.96)}.btn.o{background:transparent;color:var(--sky);border:1px solid var(--sky);margin-top:10px}
+.err{color:#ffc2c2;font-size:13px;min-height:20px;margin-top:8px}.err.ok{color:#a8ffd9}
+.lnk{margin-top:12px;font-size:14px;color:#cfe6f5}.lnk a{color:#fff;cursor:pointer;font-weight:700;text-decoration:underline}
+
+/* ===== الموقع ===== */
+#app{display:none;position:fixed;inset:0;z-index:1;flex-direction:column;max-width:560px;margin:auto;background:radial-gradient(circle at 15% 0%,#14507d,transparent 50%),radial-gradient(circle at 90% 95%,#2b5f7a99,transparent 45%),#061a2c}
+#app.show{display:flex;animation:ai 1s ease}@keyframes ai{from{opacity:0;transform:scale(.97)}}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 0;gap:8px}
 header b{font-size:17px;color:var(--ice)}
 header button{background:var(--glass);border:1px solid var(--line);color:#fff;border-radius:99px;padding:5px 12px;font-family:inherit;cursor:pointer}
-#mood{font-size:12px;color:var(--sky);padding:0 2px 10px}
-.page{display:none;animation:in .7s}.page.on{display:block}
-@keyframes in{from{opacity:0;transform:translateY(25px)}}
-.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px;backdrop-filter:blur(10px)}
-.card h2{color:var(--sky);font-size:19px;margin-bottom:8px}
-.card p{color:#d3e6f3}
-.hero{text-align:center;padding:26px 14px}.hero .big{font-size:60px}.hero h1{font-size:42px}.hero p{margin-top:6px}
-.poem{font-family:'Amiri',serif;font-size:21px;line-height:2.1;text-align:center;color:#f1f9ff}
-.poem small{display:block;font-family:'Cairo';font-size:13px;color:var(--sky);margin-top:8px}
+#mood{font-size:12px;color:var(--sky);padding:2px 14px 6px}
+#pager{flex:1;min-height:0;overflow:hidden;touch-action:pan-y}
+#track{display:flex;height:100%;direction:rtl;transition:transform .65s cubic-bezier(.22,.9,.25,1);will-change:transform}
+#track.drag{transition:none}
+.pg{flex:0 0 100%;height:100%;overflow-y:auto;padding:4px 14px 24px;opacity:.3;transform:scale(.94);transition:opacity .65s,transform .65s}
+.pg.on{opacity:1;transform:none}
+.pg.on>*{animation:rise .7s both cubic-bezier(.2,.9,.3,1)}
+.pg.on>*:nth-child(2){animation-delay:.07s}.pg.on>*:nth-child(3){animation-delay:.14s}.pg.on>*:nth-child(4){animation-delay:.21s}.pg.on>*:nth-child(n+5){animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:12px;backdrop-filter:blur(10px)}
+.card h2{color:var(--sky);font-size:19px;margin-bottom:6px}.card p{color:#d3e6f3;font-size:15px}
+.hero{text-align:center;padding:24px 14px}.hero .big{font-size:56px;display:inline-block;animation:fb 3s ease-in-out infinite}
+@keyframes fb{50%{transform:translateY(-8px)}}
+.hero h1{font-size:40px;font-weight:900;background:linear-gradient(90deg,#9fdcff,#f4f8fc,#6ccbff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.poem{font-family:'Amiri',serif;font-size:21px;line-height:2.1;text-align:center;color:#f1f9ff;transition:.4s}
+.poem:active{box-shadow:0 0 30px #6ccbff66;transform:scale(1.02)}
+.poem small{display:block;font-family:'Cairo';font-size:13px;color:var(--sky);margin-top:6px}
 .q{font-family:'Amiri',serif;font-size:24px;line-height:2;text-align:center;min-height:120px;display:flex;align-items:center;justify-content:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tip{text-align:center;padding:18px 10px;border-radius:20px;background:var(--glass);border:1px solid var(--line);transition:transform .3s}
-.tip:active{transform:scale(.95)}.tip i{display:block;font-style:normal;font-size:36px}
-.tip b{display:block;color:var(--ice);margin:4px 0}.tip span{font-size:13px;color:#b9d6ea}
+.q.sw2{animation:swp .6s}@keyframes swp{from{opacity:0;transform:scale(.9) rotate(-2deg)}}
+.ql{padding:12px 14px;margin-bottom:8px;border-radius:14px;background:#ffffff0d;border:1px solid var(--line);font-size:14px;color:#d3e6f3;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tip{text-align:center;padding:16px 8px;border-radius:20px;background:var(--glass);border:1px solid var(--line);cursor:pointer;transition:transform .3s}
+.tip:active{transform:scale(.93) rotate(-1.5deg)}.tip i{display:block;font-style:normal;font-size:34px}
+.tip b{display:block;color:var(--ice);margin:3px 0}.tip span{font-size:13px;color:#b9d6ea}
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .quick button{padding:14px 6px;border-radius:16px;border:1px solid var(--line);background:var(--glass);color:#fff;font-family:inherit;font-size:15px;cursor:pointer}
-.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;text-align:center}
-.st div{background:#ffffff0f;border-radius:14px;padding:10px 2px}.st b{display:block;font-size:22px;color:var(--sky)}.st span{font-size:12px;color:#b9d6ea}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:4;display:none;background:#061a2cee;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));overflow-x:auto}
-nav .in{display:flex;gap:4px;width:max-content;margin:auto}
-nav button{min-width:62px;background:none;border:none;color:#8fb2c9;font-family:inherit;font-size:11px;padding:6px 4px;border-radius:14px;cursor:pointer}
-nav button i{display:block;font-style:normal;font-size:21px}
-nav button.on{color:var(--ice);background:#6ccbff22}
+.sb{max-height:0;overflow:hidden;transition:max-height .7s ease}.open .sb{max-height:320px}
+.sb p{margin-top:8px}
+.st h2:after{content:" ▾";font-size:14px}.st.open h2:after{content:" ▴"}
+.cnt{color:var(--sky);font-weight:700}
+nav{display:flex;background:#061a2cee;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));overflow-x:auto;scrollbar-width:none}
+nav button{flex:0 0 auto;min-width:64px;background:none;border:none;color:#8fb2c9;font-family:inherit;font-size:11px;padding:6px 4px;border-radius:14px;cursor:pointer;transition:.4s}
+nav button i{display:block;font-style:normal;font-size:21px;transition:transform .4s}
+nav button.on{color:var(--ice);background:#6ccbff22}nav button.on i{transform:translateY(-3px) scale(1.2)}
+.bs{position:fixed}
 </style>
 </head>
 <body>
 
-<div id="login"><div class="box" id="box">
- <div class="heart">💙</div>
- <h1 class="t" id="ttl">أهلاً بيك</h1>
- <div id="fL">
-  <p>سجّل دخولك إلى عالمي ❄️✨</p>
-  <input id="li_u" placeholder="اسم المستخدم أو الإيميل 🕊️" autocomplete="off" autocapitalize="off">
-  <input id="li_p" type="password" placeholder="كلمة السر 🔑">
-  <button class="btn" onclick="login()">دخول 💫</button>
-  <div class="err" id="e1"></div>
-  <div class="lnk">ما عندك حساب؟ <a onclick="sw('s')">أنشئ حساباً</a></div>
+<div id="login">
+ <div id="start"><p>🎬حكاية صغيرة قبل الدخول</p><button class="btn" onclick="begin()">▶ ابدأ</button></div>
+ <div id="scene"><div id="pair"></div></div>
+ <div class="box" id="box">
+  <h1 class="t" id="ttl">أهلاً بيك</h1>
+  <div id="fL">
+   <p>تعبوا عشان يوصّلوا اللوحة، ادخل 😄</p>
+   <input id="li_u" placeholder="اسم المستخدم أو الإيميل 🕊️" autocomplete="off" autocapitalize="off">
+   <input id="li_p" type="password" placeholder="كلمة السر 🔑">
+   <button class="btn" onclick="login()">دخول 💫</button>
+   <div class="err" id="e1"></div>
+   <div class="lnk">ما عندك حساب؟ <a onclick="sw('s')">أنشئ حساباً</a></div>
+  </div>
+  <div id="fS" style="display:none">
+   <p>أنشئ حسابك الجديد 🦋</p>
+   <input id="su_n" placeholder="اسم المستخدم 👤" autocomplete="off" autocapitalize="off">
+   <input id="su_e" type="email" placeholder="الإيميل 📧" autocomplete="off" autocapitalize="off">
+   <input id="su_p" type="password" placeholder="كلمة السر (6 أحرف أو أكثر) 🔑">
+   <input id="su_c" type="password" placeholder="أعد كتابة كلمة السر 🔁">
+   <button class="btn" onclick="signup()">إنشاء الحساب 🚀</button>
+   <div class="err" id="e2"></div>
+   <div class="lnk">عندك حساب؟ <a onclick="sw('l')">سجّل دخولك</a></div>
+  </div>
  </div>
- <div id="fS" style="display:none">
-  <p>أنشئ حسابك الجديد 🦋</p>
-  <input id="su_n" placeholder="اسم المستخدم 👤" autocomplete="off" autocapitalize="off">
-  <input id="su_e" type="email" placeholder="الإيميل 📧" autocomplete="off" autocapitalize="off">
-  <input id="su_p" type="password" placeholder="كلمة السر (6 أحرف أو أكثر) 🔑">
-  <input id="su_c" type="password" placeholder="أعد كتابة كلمة السر 🔁">
-  <button class="btn" onclick="signup()">إنشاء الحساب 🚀</button>
-  <div class="err" id="e2"></div>
-  <div class="lnk">عندك حساب؟ <a onclick="sw('l')">سجّل دخولك</a></div>
- </div>
-</div></div>
+</div>
 
 <div id="app">
  <header><b id="hi"></b><div><button onclick="mute()" id="mb">🔊</button> <button onclick="logout()">خروج</button></div></header>
  <div id="mood"></div>
-
- <section class="page on" id="home">
-  <div class="card hero"><div class="big">🕊️</div><h1>مرافي</h1><p id="wel"></p></div>
-  <div class="card"><h2>❄️ عن الموقع</h2><p>هنا أجمع كلمات من القلب: أشعار، مقولات، ونصائح تفتح لك باب الأمل. لكل قسم لحنه الخاص، فتجوّل بالأزرار تحت واستمتع.</p></div>
-  <div class="quick">
-   <button onclick="go('love')">💙 الحب</button><button onclick="go('friend')">🤝 الوفاء</button>
-   <button onclick="go('hope')">🌅 الأمل</button><button onclick="go('quotes')">✨ مقولات</button>
-   <button onclick="go('tips')">💪 نصائح</button><button onclick="go('msg')">📨 رسالة</button>
-  </div>
- </section>
-
- <section class="page" id="love">
-  <div class="card"><h2>💙 أشعار الحب والحنين</h2><p>كلمات كُتبت خصيصاً لهذا الموقع</p></div>
-  <div class="card poem">كلّما مرَّ طيفُكِ في خيالي<br>أزهرَ الشوقُ في دروبِ ليالي<br>وتهادى الفؤادُ يشدو بحبٍّ<br>نابضٍ في صفاءِ هذا الوصالِ<small>🌙 حنين</small></div>
-  <div class="card poem">في عينيكِ بحرٌ من حنينْ<br>وفي صوتِكِ لحنٌ لا يلينْ<br>كلّما قلتُ نسيتُ عادَ الأنينْ<br>وأنتِ في القلبِ ضيفٌ أمينْ<small>🌊 بحر</small></div>
- </section>
-
- <section class="page" id="friend">
-  <div class="card"><h2>🤝 الوفاء والصداقة</h2><p>إلى كل من بقي قريباً</p></div>
-  <div class="card poem">الوفاءُ الصادقُ سرُّ البقاءِ<br>والمحبّةُ نبعُ الصفاءِ<br>فاسقِ قلبَكَ من عذبِ الرجاءِ<br>يُزهرِ الدربُ بعدَ طولِ العناءِ<small>🤍 وفاء</small></div>
-  <div class="card poem">يا رفيقَ الدربِ ما أحلى اللقاءْ<br>حين تهدي القلبَ دفءَ الصفاءْ<br>ما جفا الودُّ ولا ضاعَ الوفاءْ<br>أنتَ في الروحِ سكونٌ وهناءْ<small>🌿 صداقة</small></div>
- </section>
-
- <section class="page" id="hope">
-  <div class="card"><h2>🌅 الأمل والطموح</h2><p>لكل من يشقّ طريقه</p></div>
-  <div class="card poem">لا تحزنْ إنَّ الليلَ قصيرُ<br>وغداً يأتي الفجرُ المنيرُ<br>واصبرْ فالأمرُ له تدبيرُ<br>والقلبُ إذا آمنَ يطيرُ<small>🌅 أمل</small></div>
-  <div class="card poem">اصبرْ فبعدَ الليلِ يأتي الابتسامُ<br>ويزولُ همٌّ طالَ فيهِ المقامُ<br>لا تيأسنَّ فإنَّ ربَّكَ لا يُضامُ<br>والخيرُ آتٍ والمنى فيهِ تمامُ<small>🕊️ صبر</small></div>
-  <div class="card poem">اسعَ للعلياءِ ما دامَ الأمامْ<br>واجعلِ الحلمَ لدربِ العزمِ زِمامْ<br>كلُّ إنجازٍ عظيمٍ في الأنامْ<br>بدأَ يوماً بخطوةٍ أو ابتسامْ<small>🚀 طموح</small></div>
- </section>
-
- <section class="page" id="quotes">
-  <div class="card"><h2>✨ مقولة اليوم</h2><div class="q" id="qt"></div>
-   <button class="btn" onclick="newQ()">مقولة جديدة 🔄</button>
-   <button class="btn o" onclick="shareQ()">شاركها في واتساب 💬</button></div>
- </section>
-
- <section class="page" id="tips">
-  <div class="card"><h2>💪 نصائح تحفيزية</h2></div>
-  <div class="grid">
-   <div class="tip"><i>🌱</i><b>ابدأ صغيراً</b><span>خطوة اليوم أفضل من خطة بلا تنفيذ</span></div>
-   <div class="tip"><i>⏰</i><b>نظّم وقتك</b><span>أهم مهمة أولاً كل صباح</span></div>
-   <div class="tip"><i>📚</i><b>تعلّم يومياً</b><span>ولو صفحة أو فكرة واحدة</span></div>
-   <div class="tip"><i>🏃</i><b>اهتم بصحتك</b><span>جسمك رأس مالك الأول</span></div>
-   <div class="tip"><i>🤝</i><b>اختر رفقتك</b><span>حوّل نفسك بأصحاب الطموح</span></div>
-   <div class="tip"><i>🤲</i><b>توكّل وثق</b><span>اعمل ما عليك وارضَ بالباقي</span></div>
-   <div class="tip"><i>💰</i><b>ادّخر بذكاء</b><span>اقتطع جزءاً من دخلك قبل أن تصرف</span></div>
-   <div class="tip"><i>😴</i><b>نم جيداً</b><span>العقل المرتاح يصنع أفكاراً أجمل</span></div>
-  </div>
- </section>
-
- <section class="page" id="msg">
-  <div class="card"><h2>📨 اكتب رسالة لشخص عزيز</h2>
-   <input id="to" placeholder="اسم الشخص 🌷">
-   <textarea id="tx" placeholder="اكتب رسالتك هنا..."></textarea>
-   <button class="btn o" onclick="sample()">اقترح لي رسالة 🪄</button>
-   <button class="btn" style="margin-top:10px" onclick="sendWA()">أرسل في واتساب 💬</button></div>
- </section>
-
- <section class="page" id="about">
-  <div class="card hero"><div class="big">🎓</div><h1 style="font-size:34px">عني</h1></div>
-  <div class="card"><h2>من أنا</h2><p>طالب في السنة الأخيرة بالجامعة التكنولوجية الخرطوم، تخصص نظم المعلومات المصرفية. أحب التقنية والكلمة الطيبة، وأبني مشاريعي من تلفوني خطوة بخطوة.</p>
-   <div class="st"><div><b>4</b><span>سنوات دراسة</span></div><div><b>1</b><span>مشروع تخرج</span></div><div><b>∞</b><span>طموح</span></div></div></div>
- </section>
+ <div id="pager"><div id="track"></div></div>
+ <nav id="nav"></nav>
 </div>
 
-<nav id="nav"><div class="in">
- <button class="on" onclick="go('home')"><i>🏠</i>الرئيسية</button>
- <button onclick="go('love')"><i>💙</i>الحب</button>
- <button onclick="go('friend')"><i>🤝</i>الوفاء</button>
- <button onclick="go('hope')"><i>🌅</i>الأمل</button>
- <button onclick="go('quotes')"><i>✨</i>مقولات</button>
- <button onclick="go('tips')"><i>💪</i>نصائح</button>
- <button onclick="go('msg')"><i>📨</i>رسالة</button>
- <button onclick="go('about')"><i>🎓</i>عني</button>
-</div></nav>
-
 <script>
-var QS=["الحب ليس كلمات تُقال، بل أمانٌ يشعر به القلب.","من يحمل في قلبه حلماً لا يهزمه طول الطريق.","القلب الطيب كالمطر، أينما سقط أنبت خيراً.","لا تقارن بدايتك بنهاية غيرك.","الوفاء عملة نادرة، من وجدها فليحفظها.","ابتسامتك صدقة، وكلمتك الطيبة جسر.","كل تعب اليوم بذرة نجاح الغد.","أجمل الحكايات تبدأ بقلب صادق.","الأمل ضوء صغير، لكنه يكفي ليهزم عتمة طويلة.","الصديق الحقيقي مرآة تُريك أجمل ما فيك.","النجاح رحلة، والصبر وقودها.","كن لطيفاً، فكل قلب يحمل معركة لا تراها."];
-var SAMPLES=["وجودك في حياتي نعمة أشكر الله عليها كل يوم، وأتمنى لك سعادة لا تنتهي. 💙","مهما كبرت الأيام تبقى قريباً من قلبي، وكلماتك دائماً تنير دربي. 🤍","أنت من الناس الذين إذا ذُكروا ابتسم القلب. دمت لي ودام لك الخير. 🌷"];
-var qi=0,cur="home",inApp=false;
-function $(i){return document.getElementById(i)}
+var $=function(i){return document.getElementById(i)},T=function(ms,f){return setTimeout(f,ms)};
 
-/* إيموجيات متطايرة */
-(function(){var L=["💙","🤍","❄️","✨","🦋","🕊️","💫","⭐"];
- setInterval(function(){var s=document.createElement("span");s.className="fl";
-  s.textContent=L[Math.floor(Math.random()*L.length)];
-  s.style.left=Math.random()*95+"vw";s.style.fontSize=(16+Math.random()*30)+"px";
-  s.style.animationDuration=(6+Math.random()*6)+"s";document.body.appendChild(s);
-  setTimeout(function(){s.remove()},12500)},450)})();
+/* ===== المحتوى ===== */
+var LOVE=[
+["حنين","كلما مرّ طيفك في خيالي/أزهر الشوق في دروب ليالي/وتهادى الفؤاد يشدو بحب/نابض في صفاء هذا الوصال"],
+["بحر","في عينيك بحر من حنين/وفي صوتك لحن لا يلين/كلما قلت نسيت عاد الأنين/وأنت في القلب ضيف أمين"],
+["نجمة","يا نجمة في ليلي البعيد/ضوؤك لقلبي كالعيد/كلما غبت زاد الوريد/نبضاً يناديك من جديد"],
+["وردة","وردة في القلب تسقيها السماء/كلما مرّ اسمك زاد الضياء/كل حرف منك في روحي دواء/وكل شوق نحوك فيه الصفاء"]];
+var FRIEND=[
+["وفاء","الوفاء الصادق سر البقاء/والمحبة نبع الصفاء/فاسق قلبك من عذب الرجاء/يزهر الدرب بعد طول العناء"],
+["صداقة","يا رفيق الدرب ما أحلى اللقاء/حين تهدي القلب دفء الصفاء/ما جفا الود ولا ضاع الوفاء/أنت في الروح سكون وهناء"],
+["صديقي","صديقي إن ضاقت بنا السبل/فأنت لي في الدرب أجمل أمل/وإن ثقل الهم وطال الجدل/فبسمتك تكفي لتمحو الملل"],
+["ابتسم","ابتسم يبتسم لك الأصدقاء/وانثر الود تثمر الأرجاء/إنما الدنيا وفاء وصفاء/فاجعل الحب لقلبك غذاء"]];
+var HOPE=[
+["أمل","لا تحزن إن الليل قصير/وغداً يأتي الفجر المنير/واصبر فالأمر له تدبير/والقلب إذا آمن يطير"],
+["صبر","اصبر فبعد الليل يأتي الابتسام/ويزول هم طال فيه المقام/لا تيأسن فإن ربك لا يضام/والخير آت والمنى فيه تمام"],
+["طموح","اسع للعلياء ما دام الأمام/واجعل الحلم لدرب العزم زمام/كل إنجاز عظيم في الأنام/بدأ يوماً بخطوة أو ابتسام"],
+["صبح","كل صبح يحمل وعداً جديد/فاسق قلبك من أمل لا يبيد/ما خاب من سار بعزم شديد/وغد يأتيك بخير مديد"]];
+var QS=("الحب ليس كلمات تُقال، بل أمانٌ يشعر به القلب.|من يحمل في قلبه حلماً لا يهزمه طول الطريق.|القلب الطيب كالمطر، أينما سقط أنبت خيراً.|لا تقارن بدايتك بنهاية غيرك.|الوفاء عملة نادرة، من وجدها فليحفظها.|ابتسامتك صدقة، وكلمتك الطيبة جسر.|كل تعب اليوم بذرة نجاح الغد.|أجمل الحكايات تبدأ بقلب صادق.|الأمل ضوء صغير، لكنه يكفي ليهزم عتمة طويلة.|الصديق الحقيقي مرآة تُريك أجمل ما فيك.|النجاح رحلة، والصبر وقودها.|كن لطيفاً، فكل قلب يحمل معركة لا تراها.|ابدأ من حيث أنت، بما لديك، وسيتّسع الطريق.|الكلمة الطيبة بذرة، ومن يزرعها يحصد قلوباً.|لا تؤجل فرحة اليوم لغدٍ قد لا يأتي.|الهدوء ليس ضعفاً، بل قوة تعرف متى تتكلم.|من أحبّ عمله لم يشعر بتعب الطريق.|الصدق يرفعك حتى لو كلّفك الكثير.|كل يوم جديد صفحة بيضاء، فاكتب فيها أجمل ما عندك.|الأحلام الكبيرة تبدأ بخطوات صغيرة وثابتة.|لا تحزن على ما فات، فالله يعوّض بما هو أجمل.|العلم نور، والصبر ضوء يمشي به الطالب.|القلوب الكبيرة تتسع للجميع ولا تضيق بأحد.|اجعل لنفسك هدفاً، فمن لا يعرف وجهته يضيع في الزحام.|الصداقة الحقيقية تظهر في العسر قبل اليسر.|ابتسم، فالدنيا مرآة تعكس ما تحمله في وجهك.|من تواضع لله رفعه، ومن أحسن للناس أحبّوه.|الفشل ليس نهاية الطريق، بل درس في المنتصف.|كن أنت النور الذي تحب أن تراه في العالم.|الوقت كالنهر، لا يعود إلى منبعه، فاغتنمه.|اللطف لا يكلّف شيئاً، لكنه يغيّر كل شيء.|من كتم الألم بالصبر، أبدله الله بالفرج.|التفاؤل أن ترى النجمة وسط الغيم.|ما ضاع حلمٌ وراءه إرادة.|اعتنِ بقلبك، فهو بيتك الذي لا تفارقه.|الحب يبدأ بالاحترام ويكبر بالصدق.|لا تستصغر عملاً طيباً، فقطرة المطر تصنع النهر.|أجمل الهدايا قلبٌ يسمعك بصمت.|اصنع من التحدي جسراً لا جداراً.|الحياة قصيرة، فاملأها بما يُسعد قلبك ويرضي ربك.").split("|");
+var TIPS=[["🌱","ابدأ صغيراً","خطوة اليوم أفضل من خطة بلا تنفيذ"],["⏰","نظّم وقتك","أهم مهمة أولاً كل صباح"],["📚","تعلّم يومياً","ولو صفحة أو فكرة واحدة"],["🏃","اهتم بصحتك","جسمك رأس مالك الأول"],["🤝","اختر رفقتك","حوّل نفسك بأصحاب الطموح"],["🤲","توكّل وثق","اعمل ما عليك وارضَ بالباقي"],["💰","ادّخر بذكاء","اقتطع جزءاً من دخلك قبل أن تصرف"],["😴","نم جيداً","العقل المرتاح يصنع أفكاراً أجمل"],["🎯","حدّد هدفك","اكتبه واجعله واضحاً ومحدداً"],["🔕","قلّل المشتتات","أغلق الإشعارات وقت التركيز"],["📝","دوّن أفكارك","القلم أقوى من الذاكرة"],["🧘","خذ استراحة","خمس دقائق تجدّد طاقتك"],["💧","اشرب ماء","الجسم المرتوي عقل أصفى"],["🔁","كرّر وثابر","التكرار أمّ المهارة"],["🎉","كافئ نفسك","احتفل بكل إنجاز صغير"],["🌍","شارك علمك","ما تعطيه يزيدك علماً"]];
+var STORIES=[["بذرة الصبر","زرع فلاح بذرة وسقاها كل يوم، ومرّت الشهور ولم يظهر شيء. لم ييأس، وفي الربيع التالي نبتت شجرة وارفة. العبرة: ما يُبنى ببطء يدوم طويلاً."],["الطالب والجبل","وقف طالب أمام جبل من الدروس وقال: لن أنهيه! قال له معلمه: ارفع حجراً واحداً كل يوم. وبعد أشهر وجد نفسه فوق القمة. العبرة: الخطوة الصغيرة المستمرة تهزم المستحيل."],["النجمة الصغيرة","قالت نجمة صغيرة: ضوئي ضعيف فلا فائدة منه. فأجابها مسافر تائه: بضوئك وحدك اهتديت إلى بيتي. العبرة: لا تستصغر أثرك مهما بدا صغيراً."],["رسالة شكر","كتب صبي رسالة شكر لجاره العجوز على ابتسامته كل صباح، فبكى العجوز فرحاً وقال: لم يخبرني أحد أنني مهم! العبرة: كلمة طيبة قد تغيّر يوم إنسان."]];
+var DUAS=["اللهم اشرح صدورنا ويسّر أمورنا وبارك لنا في أيامنا.","اللهم ارزقنا قلوباً صافية وأصدقاء أوفياء وطريقاً مليئاً بالخير.","اللهم وفّقنا في دراستنا وافتح لنا أبواب العلم والنجاح.","اللهم احفظ أهلنا وأحبّتنا وأدم علينا نعمة الأمان.","اللهم اجعل الفرح قريباً من كل قلب حزين، والفرج قريباً لكل مهموم.","اللهم بارك لنا في أرزاقنا وأعمالنا واجعلها عوناً على الخير.","اللهم ثبّت أقدامنا على الحق وارزقنا الصبر في الشدائد والشكر في النعم.","اللهم اجعل خير أيامنا آخرها وخير أعمالنا خواتمها."];
+var CH=["أرسل رسالة شكر لشخص ساعدك","اقرأ عشر صفحات من كتاب","اشرب ثمانية أكواب ماء اليوم","امشِ نصف ساعة في الهواء الطلق","تعلّم كلمة جديدة بالإنجليزية","رتّب مكان دراستك","اتصل بأحد أقاربك واطمئن عليه","اكتب ثلاثة أشياء تشكر الله عليها","أنجز مهمة أجّلتها منذ أسبوع","ابتسم لثلاثة أشخاص اليوم","قلّل الجوال ساعة قبل النوم","ساعد زميلاً في مادة صعبة","جرّب كتابة سطرين من الشعر","راجع هدفك الأكبر وحدد خطوتك القادمة"];
+var SAMPLES=["وجودك في حياتي نعمة أشكر الله عليها كل يوم، وأتمنى لك سعادة لا تنتهي. 💙","مهما كبرت الأيام تبقى قريباً من قلبي، وكلماتك دائماً تنير دربي. 🤍","أنت من الناس الذين إذا ذُكروا ابتسم القلب. دمت لي ودام لك الخير. 🌷","شكراً لأنك تؤمن بي حين أشك في نفسي، فأنت سندي. 🌟","كل صباح أدعو لك بيوم جميل مليء بما يسعدك. ☀️","لو كان الوفاء شخصاً لكان أنت، دمت لنا أخاً وصديقاً. 🤝","اشتقت لحديثك وضحكتك، أرجو أن تكون بأفضل حال. 🌙","فخور بك وبكل خطوة تخطوها نحو حلمك، واصل! 🚀"];
 
-/* ===== الموسيقى (تتولّد داخل المتصفح) ===== */
-var AC,master,timer=null,muted=false,step=0,md=null;
-var N={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,A3:220,E3:164.81,G3:196,D3:146.83,F3:174.61,C3:130.81,A2:110,B3:246.94,Fs4:369.99};
-var MOODS={
- home:{n:"هدوء",t:1000,w:"sine",s:[N.C4,N.E4,N.G4,N.B4,N.C5],p:[0,2,4,2,1,3,4,2],c:[N.C3,N.G3,N.E4]},
- love:{n:"حنين",t:1100,w:"triangle",s:[N.A3,N.C4,N.D4,N.E4,N.G4,N.A4],p:[0,2,3,5,4,3,2,1],c:[N.A2,N.E3,N.A3]},
- friend:{n:"وفاء",t:800,w:"triangle",s:[N.F3,N.A3,N.C4,N.D4,N.F4,N.A4],p:[0,2,4,2,3,5,4,2],c:[N.F3,N.C4,N.A4]},
- hope:{n:"أمل",t:650,w:"sine",s:[N.D4,N.Fs4,N.A4,N.B4,N.D5,N.E5],p:[0,1,2,4,3,5,4,2],c:[N.D3,N.A3,N.Fs4]},
- quotes:{n:"تأمل",t:1300,w:"sine",s:[N.G3,N.B3,N.D4,N.G4,N.B4],p:[0,2,4,3,1,3],c:[N.G3,N.D4,N.B4]},
- tips:{n:"حماس",t:520,w:"triangle",s:[N.C4,N.D4,N.E4,N.G4,N.A4,N.C5],p:[0,2,3,5,3,4,2,1],c:[N.C3,N.G3,N.C4]},
- msg:{n:"دفء",t:1150,w:"triangle",s:[N.E3,N.G3,N.A3,N.B3,N.D4,N.E4],p:[0,2,4,5,3,2,1,0],c:[N.E3,N.B3,N.G4]},
- about:{n:"سكون",t:1000,w:"sine",s:[N.C4,N.E4,N.G4,N.A4,N.C5],p:[0,1,2,3,4,3,2,1],c:[N.A2,N.E3,N.C4]}
-};
-function ensureAudio(){
- if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
-  AC=new C();master=AC.createGain();master.gain.value=.8;
-  var d=AC.createDelay();d.delayTime.value=.4;var f=AC.createGain();f.gain.value=.4;
-  master.connect(AC.destination);master.connect(d);d.connect(f);f.connect(d);d.connect(AC.destination);}
- if(AC.state==="suspended")AC.resume();return true;
+/* ===== الصوت ===== */
+var AC,mix,mbus,bus,dst,NB,muted=false,sch=null,stp=0,bar=0,spb=.2,nextT=0,cur2="home";
+function ensure(){
+ if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(!C)return false;AC=new C();
+  mix=AC.createGain();mix.gain.value=.9;mix.connect(AC.destination);
+  var cv=AC.createConvolver(),n=AC.sampleRate*1.8,ib=AC.createBuffer(2,n,AC.sampleRate);
+  for(var c=0;c<2;c++){var d=ib.getChannelData(c);for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}
+  cv.buffer=ib;var w=AC.createGain();w.gain.value=.32;mix.connect(cv);cv.connect(w);w.connect(AC.destination);
+  mbus=AC.createGain();mbus.connect(mix);bus=mix;dst=bus}
+ if(AC.state==="suspended")AC.resume();return true}
+function mf(m){return 440*Math.pow(2,(m-69)/12)}
+function nb(){if(!NB){NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);var d=NB.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1}return NB}
+function nz(t,d,v,ty,f1,f2,q){var s=AC.createBufferSource();s.buffer=nb();s.loop=true;var f=AC.createBiquadFilter();f.type=ty;f.Q.value=q||1;f.frequency.setValueAtTime(f1,t);f.frequency.exponentialRampToValueAtTime(f2,t+d);var g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.03,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f);f.connect(g);g.connect(dst);s.start(t);s.stop(t+d+.05)}
+function tn(f,t,d,v,w,f2){var o=AC.createOscillator(),g=AC.createGain();o.type=w||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dst);o.start(t);o.stop(t+d+.05)}
+function bell(f,t,d,v){var c=AC.createOscillator(),m=AC.createOscillator(),mg=AC.createGain(),g=AC.createGain();c.frequency.value=f;m.frequency.value=f*3.5;mg.gain.setValueAtTime(f*1.4,t);mg.gain.exponentialRampToValueAtTime(1,t+d);m.connect(mg);mg.connect(c.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+d);c.connect(g);g.connect(dst);c.start(t);m.start(t);c.stop(t+d+.1);m.stop(t+d+.1)}
+function pad(f,t,d,v){var o=AC.createOscillator(),l=AC.createBiquadFilter(),g=AC.createGain();o.type="sawtooth";o.frequency.value=f;l.type="lowpass";l.frequency.value=700;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.4);g.gain.linearRampToValueAtTime(0,t+d);o.connect(l);l.connect(g);g.connect(dst);o.start(t);o.stop(t+d+.1)}
+function sfx(k,a){
+ if(muted||!ensure())return;dst=bus;var t=AC.currentTime;
+ switch(k){
+ case"tap":tn(1500,t,.07,.07,"sine",800);nz(t,.03,.03,"highpass",3000,3000);break;
+ case"key":tn(1100+Math.random()*500,t,.04,.035,"triangle");break;
+ case"nav":nz(t,.45,.13,"bandpass",a>0?300:1800,a>0?1800:300,1.3);tn(a>0?500:700,t+.04,.22,.04,"sine",a>0?800:450);break;
+ case"pop":tn(320,t,.12,.13,"sine",900);break;
+ case"spark":[1046,1318,1568].forEach(function(f,i){bell(f,t+i*.07,.9,.05)});break;
+ case"step":nz(t,.09,.2,"lowpass",600,120);tn(a?95:80,t,.09,.15,"sine",60);break;
+ case"thud":tn(130,t,.3,.4,"sine",42);nz(t,.18,.22,"lowpass",900,100);break;
+ case"poof":nz(t,.5,.22,"lowpass",2000,200);break;
+ case"giggle":[900,1150,1000,1300].forEach(function(f,i){tn(f,t+i*.09,.13,.07,"triangle",f*1.15)});break;
+ case"phew":nz(t,.8,.13,"bandpass",1500,450,.8);tn(520,t,.7,.05,"sine",250);break;
+ case"unfold":[660,880,1320].forEach(function(f,i){bell(f,t+i*.12,1.6,.07)});nz(t,.5,.06,"bandpass",400,2500);break;
+ case"ok":[523,659,784,1047,1319].forEach(function(f,i){bell(f,t+i*.09,1.6,.09)});break;
+ case"bad":tn(240,t,.22,.12,"sawtooth",160);tn(180,t+.2,.34,.12,"sawtooth",110);break;
+ case"amen":bell(440,t,2,.08);bell(660,t+.15,2,.06);break;
+ case"mute":tn(800,t,.1,.08);break}
 }
-function tone(fr,dur,type,vol){
- var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
- o.type=type;o.frequency.value=fr;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.05);
- g.gain.exponentialRampToValueAtTime(.0001,t+dur);
- o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.1);
-}
-function tick(){
- var m=md;if(!m||!AC||muted)return;
- tone(m.s[m.p[step%m.p.length]],m.t*2.4/1000,m.w,.13);
- if(step%8===0)m.c.forEach(function(f){tone(f,m.t*7/1000,"sine",.06)});
- step++;
-}
-function startMusic(id){
- if(timer){clearInterval(timer);timer=null}
- md=MOODS[id]||MOODS.home;step=0;
- $("mood").textContent="🎵 موسيقى القسم: "+md.n;
- if(muted||!ensureAudio())return;
- tick();timer=setInterval(tick,md.t);
-}
-function mute(){
- muted=!muted;$("mb").textContent=muted?"🔇":"🔊";
- if(muted){if(timer){clearInterval(timer);timer=null}$("mood").textContent="🔇 الموسيقى متوقفة"}
- else startMusic(cur);
-}
-document.addEventListener("pointerdown",function(){
- if(inApp&&!muted){ensureAudio();if(!timer)startMusic(cur)}
-});
-
-/* ===== الحسابات (تُحفظ في متصفح كل شخص) ===== */
-function loadU(){try{return JSON.parse(localStorage.getItem("marafi_users")||"{}")}catch(e){return {}}}
-function saveU(u){try{localStorage.setItem("marafi_users",JSON.stringify(u));return true}catch(e){return false}}
-async function hash(p,salt){
- var d=salt+":"+p;
- if(window.crypto&&crypto.subtle){
-  var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(d));
-  return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");}
- var h=5381;for(var i=0;i<d.length;i++){h=((h<<5)+h+d.charCodeAt(i))|0}return "f"+h;
-}
-function msg(id,t,ok){var e=$(id);e.textContent=t;e.className="err"+(ok?" ok":"")}
-function bad(id,t){msg(id,t,false);var b=$("box");b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")}
-function sw(w){$("fL").style.display=w==="l"?"block":"none";$("fS").style.display=w==="s"?"block":"none";
- $("ttl").textContent=w==="l"?"أهلاً بيك":"حساب جديد";msg("e1","");msg("e2","")}
-
-async function signup(){
- var n=$("su_n").value.trim(),e=$("su_e").value.trim().toLowerCase(),p=$("su_p").value,c=$("su_c").value;
- if(n.length<3)return bad("e2","اسم المستخدم 3 أحرف على الأقل 👤");
- if(/\s/.test(n))return bad("e2","اسم المستخدم بدون مسافات");
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return bad("e2","اكتب إيميلاً صحيحاً 📧");
- if(p.length<6)return bad("e2","كلمة السر 6 أحرف على الأقل 🔑");
- if(p!==c)return bad("e2","كلمتا السر غير متطابقتين 🔁");
- var U=loadU(),k=n.toLowerCase();
- if(U[k])return bad("e2","اسم المستخدم مأخوذ، اختر غيره");
- for(var x in U){if(U[x].email===e)return bad("e2","هذا الإيميل مسجّل من قبل")}
- var salt=Math.random().toString(36).slice(2);
- U[k]={name:n,email:e,salt:salt,hash:await hash(p,salt)};
- if(!saveU(U))return bad("e2","تعذّر حفظ الحساب في هذا المتصفح");
- sw("l");$("li_u").value=n;$("li_p").value="";
- ["su_n","su_e","su_p","su_c"].forEach(function(i){$(i).value=""});
- msg("e1","تم إنشاء حسابك 🎉 سجّل دخولك الآن",true);
-}
-async function login(){
- var u=$("li_u").value.trim().toLowerCase(),p=$("li_p").value;
- if(!u||!p)return bad("e1","اكتب اسم المستخدم وكلمة السر");
- var U=loadU(),user=U[u];
- if(!user){for(var x in U){if(U[x].email===u){user=U[x];u=x;break}}}
- if(!user)return bad("e1","الحساب غير موجود، أنشئ حساباً أولاً");
- if(await hash(p,user.salt)!==user.hash)return bad("e1","كلمة السر غير صحيحة 🔒");
- try{localStorage.setItem("marafi_session",u)}catch(e){}
- showApp(user.name);
-}
-function showApp(name){
- inApp=true;
- $("login").classList.add("out");$("app").style.display="block";$("nav").style.display="flex";
- $("hi").textContent="أهلاً "+name+" 💙";
- $("wel").textContent="مرحباً بك يا "+name+"، نورت عالمي ✨";
- newQ();startMusic("home");
-}
-function logout(){try{localStorage.removeItem("marafi_session")}catch(e){}location.reload()}
-
-/* ===== التنقل والمحتوى ===== */
-function go(id){
- document.querySelectorAll(".page").forEach(function(p){p.classList.remove("on")});
- $(id).classList.add("on");cur=id;
- var ids=["home","love","friend","hope","quotes","tips","msg","about"];
- document.querySelectorAll("nav button").forEach(function(b,i){b.classList.toggle("on",ids[i]===id)});
- window.scrollTo({top:0,behavior:"smooth"});
- startMusic(id);
-}
-function newQ(){qi=(qi+1+Math.floor(Math.random()*(QS.length-1)))%QS.length;$("qt").textContent="❝ "+QS[qi]+" ❞"}
-function shareQ(){window.open("https://wa.me/?text="+encodeURIComponent(QS[qi]+" 💙"),"_blank")}
-function sample(){var s=SAMPLES[Math.floor(Math.random()*SAMPLES.length)],t=$("to").value.trim();
- $("tx").value=(t?"عزيزي "+t+"،\n":"")+s}
-function sendWA(){var t=$("tx").value.trim();if(!t){alert("اكتب الرسالة أولاً");return}
- window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}
-
-try{var sk=localStorage.getItem("marafi_session"),UU=loadU();if(sk&&UU[sk])showApp(UU[sk].name)}catch(e){}
-</script>
-</body>
-</html>
+/* ألحان الصفحات */
+var IN={
+ bell:function(f,t,d,v){bell(f,t,1.8,v)},
+ piano:function(f,t,d,v){tn(f,t,1.2,v,"triangle");tn(f*2,t,.5,v*.3)},
+ pluck:function(f,t,d,v){tn(f,t,.3,v*.6,"sawtooth");tn(f*2,t,.15,v*.2,"square")},
+ saw:function(f,t,d,v){tn(f,t,d*.6,v*.5,"sawtooth")},
+ sq:function(f,t,d,v){tn(f,t,.14,v*.6,"square")},
+ harp:function(f,t,d,v){tn(f,t,1.1,v);tn(f*2,t,.4,v*.25,"triangle")},
+ oud:function(f,t,d,v){tn(f*1.03,t,.7,v,"triangle",f);tn(f,t,.35,v*.4,"sawtooth")},
+ erp:function(f,t,d,v){tn(f,t,1,v);tn(f*2.01,t,.35,v*.3)},
+ sine:function(f,t,d,v){tn(f,t,d,v)},
+ tri:function(f,t,d,v){tn(f,t,d,v,"triangle")}};
+var TR={
+ home:{n:"فجر",bp:62,r:60,S:[0,2,4,7,9],ch:[[0,4],[9,3],[5,4],[7,4]],l:"0...2...4...2.1.",i:"bell",o:12,v:.08,pad:.05},
+ love:{n:"حنين",bp:58,r:57,S:[0,3,5,7,10],ch:[[0,3],[-4,4],[3,4],[-2,4]],l:"0.1.2.3.4.3.2.1.",i:"piano",o:12,v:.09,b:"x.......x.......",bi:"sine",pad:.04},
+ friend:{n:"وفاء",bp:92,r:60,S:[0,2,4,7,9],ch:[[0,4],[7,4],[9,3],[5,4]],l:"0.2.4.2.0.2.4.3.",i:"pluck",o:12,v:.08,k:"x.......x.......",h:"..x...x...x...x.",b:"x...x...x...x...",bi:"tri",pad:.03},
+ hope:{n:"أمل",bp:104,r:62,S:[0,2,4,6,7,9,11],ch:[[0,4],[7,4],[9,3],[5,4]],l:"0.2.4.5.4.2.4.6.",i:"saw",o:12,v:.06,k:"x.......x.......",c:"....x.......x...",h:"x.x.x.x.x.x.x.x.",b:"x.....x.x.....x.",bi:"saw",pad:.05},
+ quotes:{n:"تأمل",bp:52,r:55,S:[0,2,4,6,7,9,11],ch:[[0,4],[7,4]],l:"0.......4.....2.",i:"piano",o:24,v:.09,pad:.05},
+ tips:{n:"حماس",bp:122,r:57,S:[0,3,5,7,10],ch:[[0,3],[-4,4],[-2,4],[-5,4]],l:"0.2.3.2.4.2.3.1.",i:"sq",o:12,v:.06,k:"x...x...x...x...",h:"..x...x...x...x.",c:"....x.......x...",b:"x.x.x.x.x.x.x.x.",bi:"saw"},
+ stories:{n:"حكاية",bp:84,r:62,S:[0,2,3,5,7,9,10],ch:[[0,3],[5,4],[0,3],[-2,4]],l:"0.2.4.5.4.2.0.2.",i:"harp",o:12,v:.09,b:"x.......x.......",bi:"sine",pad:.035},
+ dua:{n:"سكينة",bp:46,r:57,S:[0,1,4,5,7,8,10],ch:[[
